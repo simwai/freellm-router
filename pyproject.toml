@@ -1,0 +1,41 @@
+[project]
+name = "freellm-router"
+version = "0.1.0"
+description = "Provider-agnostic LLM fallback router with stats-based auto-selection and health telemetry."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+http = ["httpx>=0.25"]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.17.1",
+    "pyrefly>=1.4.0",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.pdm.venv]
+enable = true
+prompt = "freellm-router"
+
+[tool.pdm.scripts]
+lint = "ruff check src tests"
+format = "ruff format src tests"
+typecheck = "pyrefly check"
+test = "pytest"
+dev = "python -m freellm_router"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
